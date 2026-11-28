@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#ebece2">
-  <meta name="description" content="Can you name all five parts of Chrome Frog? Guess, reveal the original sources, and propose a remix.">
-  <title>MEMBOM — Meme Archaeology</title>
+  <meta name="theme-color" content="#1a2018">
+  <meta name="description" content="Dig up an old meme, trace its parts, and give it a second life. Start with the Chrome Frog case.">
+  <title>MEMBOM — Forgotten Memes. New Lives.</title>
   <link rel="icon" href="assets/mark.png">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
@@ -15,33 +15,39 @@
 <header class="topbar">
   <div class="wrap topinner">
     <a class="brand" href="#top" aria-label="Membom home"><img class="brandmark" src="assets/mark.png" alt="" width="36" height="36">MEMBOM</a>
-    <nav aria-label="Main navigation"><a href="#specimen">Challenge</a><a href="#archive">Archive</a><a href="#remix">Remix</a></nav>
+    <nav aria-label="Main navigation"><a href="#specimen">Challenge</a><a href="#archive">Archive</a><a href="#remix">Remix</a><a href="#nominate">Next case</a></nav>
     <button class="nav-cta" data-workbench><span class="mini-grid" aria-hidden="true"></span>Open workbench</button>
   </div>
 </header>
 <main id="top">
-  <section class="exhibit" aria-labelledby="hero-title">
-    <div class="wrap">
-      <div class="exhibit-intro">
-        <div>
-          <p class="eyebrow">Meme Archaeology · Case MB–001</p>
-          <h1 id="hero-title">Who built<br>this frog?</h1>
-        </div>
-        <div class="exhibit-invitation">
-          <p>Every meme has parts. Every part has a story.</p>
-          <a class="primary" href="#specimen">Take the challenge</a>
+  <section class="revival-cover" aria-labelledby="hero-title">
+    <div class="wrap revival-cover-grid">
+      <div class="revival-copy">
+        <p class="eyebrow">MEMBOM / Meme archaeology</p>
+        <h1 id="hero-title">Forgotten<br>memes.<br><em>New lives.</em></h1>
+        <p class="revival-deck">Dig up an old meme, trace its parts, and give it a second life.</p>
+        <div class="revival-links">
+          <a class="primary" href="#specimen">Play the Chrome Frog case</a>
+          <a class="text-link" href="#nominate">Nominate an old meme</a>
         </div>
       </div>
-      <figure class="exhibit-figure">
+      <figure class="revival-plate">
         <img src="assets/scanner.webp" alt="Chrome Frog on an illuminated inspection platform">
-        <figcaption><strong>Chrome Frog</strong><span>Original render · MEMBOM studio</span></figcaption>
+        <figcaption><strong>Chrome Frog</strong><span>MB–001 / Original studio specimen</span></figcaption>
       </figure>
     </div>
   </section>
+  <div class="revival-route">
+    <div class="wrap" aria-label="Case sections">
+      <a href="#specimen">Guess the parts</a>
+      <a href="#archive">Trace the sources</a>
+      <a href="#remix">Swap one part</a>
+    </div>
+  </div>
 
   <section class="wrap specimen-section" id="specimen" aria-labelledby="specimen-title">
     <div class="section-intro"><div><div class="eyebrow">The challenge</div><h2 id="specimen-title">One frog.<br>Five parts.</h2></div>
-    <p>Guess each part from its clue, then reveal the original source.</p></div>
+    <p>Chrome Frog is our first case. Guess each of its five parts from a clue, then reveal the source.</p></div>
 
     <div class="challenge" aria-labelledby="challenge-title">
       <div class="challenge-top"><h3 id="challenge-title">Can you name them all?</h3><p id="quiz-progress" role="status"></p></div>
@@ -96,6 +102,23 @@
       <button class="primary" type="submit">Prepare GitHub proposal</button>
       <p class="feedback" id="remix-feedback" role="status"></p>
     </form>
+  </section>
+  <section class="nomination" id="nominate" aria-labelledby="nomination-title">
+    <div class="wrap nomination-grid">
+      <div class="nomination-intro">
+        <p class="eyebrow">The next case</p>
+        <h2 id="nomination-title">What meme deserves a second life?</h2>
+        <p>Tell us what you remember and share the earliest source you can find. We’ll use nominations to pick the next case.</p>
+      </div>
+      <form id="nomination-form" class="challenge">
+        <label class="field">Meme name<input name="meme" required maxlength="100"></label>
+        <label class="field">Earliest source you found<input name="source" type="url" required maxlength="500" placeholder="https://…"></label>
+        <label class="field">What should we know? <textarea name="context" rows="3" maxlength="350"></textarea></label>
+        <button class="primary" type="submit">Prepare nomination</button>
+        <p class="nomination-note">You can review and post the draft as a public GitHub issue.</p>
+        <p class="feedback" id="nomination-feedback" role="status"></p>
+      </form>
+    </div>
   </section>
   <section class="wrap build-section">
     <div><div class="eyebrow">Local workbench</div><h2>Got a specimen<span>?</span></h2><p>Bring a meme and its sources. Build your own parts list.</p></div>

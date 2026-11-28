@@ -287,10 +287,36 @@ remixForm.addEventListener('submit', event => {
     '',
     data.get('note').trim()
   ].join('\n'));
+  showIssueDraft($('#remix-feedback'), proposal);
+});
+
+function showIssueDraft(status, proposal) {
   const link = el('a', '', 'Open GitHub issue draft');
   link.href = proposal.href;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
-  $('#remix-feedback').replaceChildren(link);
+  status.replaceChildren(link);
   link.focus();
+}
+
+const nomination = $('#nomination-form');
+const nominationFeedback = $('#nomination-feedback');
+nomination.addEventListener('submit', event => {
+  event.preventDefault();
+  const data = new FormData(nomination);
+  const meme = data.get('meme').trim();
+  const source = webUrl(data.get('source').trim());
+  if (!meme || !source) {
+    nominationFeedback.textContent = 'Enter a meme name and a complete HTTP or HTTPS source link.';
+    return;
+  }
+  const issue = new URL('https://github.com/GHOSTXrun/MEMBOM/issues/new');
+  issue.searchParams.set('title', 'Next case nomination: ' + meme);
+  issue.searchParams.set('body', [
+    'Meme: ' + meme,
+    'Earliest source found: ' + source,
+    '',
+    data.get('context').trim()
+  ].join('\n'));
+  showIssueDraft(nominationFeedback, issue);
 });

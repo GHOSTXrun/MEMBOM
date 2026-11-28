@@ -1,0 +1,64 @@
+{
+  "id": "MB-001",
+  "name": "Chrome Frog",
+  "version": "1.0",
+  "kind": "original-studio-specimen",
+  "parts": [
+    {
+      "id": "01",
+      "name": "Silhouette study",
+      "type": "Origin",
+      "credit": "MEMBOM studio",
+      "source": "assets/silhouette.png",
+      "evidence": "included-studio-source",
+      "contribution": "Establishes the wide stance and raised eyes.",
+      "displayBasis": "Original MEMBOM studio specimen supplied with this project."
+    },
+    {
+      "id": "02",
+      "name": "Chrome master",
+      "type": "Artwork",
+      "credit": "MEMBOM studio",
+      "source": "assets/scanner.webp",
+      "evidence": "included-studio-source",
+      "contribution": "The assembled chrome render on the inspection bed.",
+      "displayBasis": "Original MEMBOM studio specimen supplied with this project."
+    },
+    {
+      "id": "03",
+      "name": "First caption",
+      "type": "Origin",
+      "credit": "MEMBOM studio",
+      "source": "assets/caption.txt",
+      "evidence": "included-studio-source",
+      "contribution": "Gives the scanner scene its first line.",
+      "displayBasis": "Original MEMBOM studio specimen supplied with this project."
+    },
+    {
+      "id": "04",
+      "name": "Pixel stamp",
+      "type": "Artwork",
+      "credit": "MEMBOM studio",
+      "source": "assets/pixel-stamp.png",
+      "evidence": "included-studio-source",
+      "contribution": "Redraws the frog as a two-tone icon.",
+      "displayBasis": "Original MEMBOM studio specimen supplied with this project."
+    },
+    {
+      "id": "05",
+      "name": "Field poster",
+      "type": "Remix",
+      "credit": "MEMBOM studio",
+      "source": "assets/field-poster.webp",
+      "evidence": "included-studio-source",
+      "contribution": "Combines the render, caption and stamp.",
+      "displayBasis": "Original MEMBOM studio specimen supplied with this project."
+    }
+  ],
+  "changes": [
+    {
+      "version": "1.0",
+      "description": "Published the original studio case with five credited assets."
+    }
+  ]
+}

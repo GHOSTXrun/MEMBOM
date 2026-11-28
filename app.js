@@ -185,3 +185,112 @@ $$('dialog').forEach(dialog => dialog.addEventListener('click',event => {
   const rect = dialog.getBoundingClientRect();
   if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
 }));
+
+const clues = [
+  'This early drawing established the frog’s wide stance and raised eyes.',
+  'This piece put the finished frog on a lime inspection bed.',
+  'This part gave the scanner scene a voice.',
+  'This tiny two-tone version holds up at icon size.',
+  'This piece combined the render, text and icon into a single sheet.'
+];
+const quizForm = $('#quiz-form');
+const quizAnswer = $('#quiz-answer');
+const quizResult = $('#quiz-result');
+const quizNext = $('#quiz-next');
+const quizSource = $('#quiz-source');
+const quizRestart = $('#quiz-restart');
+const names = [...catalogue].sort((a, b) => a.name.localeCompare(b.name));
+let clueIndex = 0;
+let score = 0;
+
+function partOption(item) {
+  const option = el('option', '', item.name);
+  option.value = item.id;
+  return option;
+}
+
+quizAnswer.replaceChildren(new Option('Choose a part', ''), ...names.map(partOption));
+
+function showClue() {
+  $('#quiz-progress').textContent = 'Clue ' + (clueIndex + 1) + ' of ' + clues.length;
+  $('#quiz-clue').textContent = clues[clueIndex];
+  quizForm.reset();
+  quizForm.hidden = false;
+  quizResult.textContent = '';
+  quizNext.hidden = true;
+  quizSource.hidden = true;
+  quizRestart.hidden = true;
+}
+
+function reveal(guess) {
+  const item = catalogue[clueIndex];
+  const correct = guess === item.id;
+  if (correct) score += 1;
+  const prefix = guess ? (correct ? 'Correct. ' : 'Good guess. ') : '';
+  quizResult.textContent = prefix + 'The answer is ' + item.name + '. ' + item.note;
+  quizForm.hidden = true;
+  quizSource.hidden = false;
+  quizNext.hidden = false;
+  quizNext.textContent = clueIndex === clues.length - 1 ? 'See score' : 'Next clue';
+  quizSource.focus();
+}
+
+quizForm.addEventListener('submit', event => {
+  event.preventDefault();
+  reveal(quizAnswer.value);
+});
+$('#quiz-skip').addEventListener('click', () => reveal(''));
+quizSource.addEventListener('click', () => inspectPart(catalogue[clueIndex]));
+quizNext.addEventListener('click', () => {
+  clueIndex += 1;
+  if (clueIndex < clues.length) {
+    showClue();
+    quizAnswer.focus();
+    return;
+  }
+  $('#quiz-progress').textContent = 'Case complete';
+  quizResult.textContent = 'You named ' + score + ' of ' + clues.length + ' parts. Ready to swap one?';
+  quizNext.hidden = true;
+  quizSource.hidden = true;
+  quizRestart.hidden = false;
+  quizRestart.focus();
+});
+quizRestart.addEventListener('click', () => {
+  clueIndex = 0;
+  score = 0;
+  showClue();
+  quizAnswer.focus();
+});
+showClue();
+
+const remixForm = $('#remix-form');
+remixForm.elements.original.replaceChildren(new Option('Choose a part', ''), ...catalogue.map(partOption));
+remixForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const data = new FormData(remixForm);
+  const original = catalogue.find(item => item.id === data.get('original'));
+  const replacement = data.get('replacement').trim();
+  const creator = data.get('creator').trim();
+  const source = webUrl(data.get('source').trim());
+  if (!original || !replacement || !creator || !source) {
+    $('#remix-feedback').textContent = 'Choose a part and enter a replacement, creator and complete HTTP or HTTPS link.';
+    return;
+  }
+  const proposal = new URL('https://github.com/GHOSTXrun/MEMBOM/issues/new');
+  proposal.searchParams.set('title', 'Chrome Frog remix: ' + replacement);
+  proposal.searchParams.set('body', [
+    'Case: MB–001 / Chrome Frog',
+    'Part to replace: ' + original.name,
+    'Replacement: ' + replacement,
+    'Credit: ' + creator,
+    'Original source: ' + source,
+    '',
+    data.get('note').trim()
+  ].join('\n'));
+  const link = el('a', '', 'Open GitHub issue draft');
+  link.href = proposal.href;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  $('#remix-feedback').replaceChildren(link);
+  link.focus();
+});

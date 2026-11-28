@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#121510">
-  <meta name="description" content="MEMBOM is a parts desk for meme culture. Take apart a specimen, trace its credits and assemble your own source sheet.">
-  <title>MEMBOM — Meme Parts Laboratory</title>
+  <meta name="description" content="Can you name all five parts of Chrome Frog? Guess, reveal the original sources, and propose a remix.">
+  <title>MEMBOM — Meme Archaeology</title>
   <link rel="icon" href="assets/mark.png">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
@@ -15,7 +15,7 @@
 <header class="topbar">
   <div class="wrap topinner">
     <a class="brand" href="#top" aria-label="Membom home"><img class="brandmark" src="assets/mark.png" alt="" width="36" height="36">MEMBOM</a>
-    <nav aria-label="Main navigation"><a href="#specimen">Specimen</a><a href="#method">Method</a></nav>
+    <nav aria-label="Main navigation"><a href="#specimen">Case file</a><a href="#remix">Propose a remix</a></nav>
     <button class="nav-cta" data-workbench><span class="mini-grid" aria-hidden="true"></span>Open workbench</button>
   </div>
 </header>
@@ -25,10 +25,10 @@
     <div class="hero-shade"></div>
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <div class="eyebrow hero-label"><span class="signal" aria-hidden="true"></span>Meme parts laboratory</div>
-        <h1 id="hero-title">Dissect<br>the meme<span>.</span></h1>
-        <p>Every meme starts somewhere. Trace the artwork, captions and remixes behind a Pump.fun character, one part at a time.</p>
-        <a class="primary" href="#specimen"><span class="scan-icon" aria-hidden="true"></span>Inspect specimen</a>
+        <div class="eyebrow hero-label"><span class="signal" aria-hidden="true"></span>Meme archaeology</div>
+        <h1 id="hero-title">Who built<br>this frog<span>?</span></h1>
+        <p>Every meme has parts. Every part has a story. Can you name all five parts of Chrome Frog?</p>
+        <a class="primary" href="#specimen"><span class="scan-icon" aria-hidden="true"></span>Take the challenge</a>
       </div>
       <div class="hero-plate"><span class="plate-cross" aria-hidden="true">+</span><span>FIG. 01<span class="plate-divider">/</span>CHROME FROG</span></div>
     </div>
@@ -40,10 +40,25 @@
   </div>
 
   <section class="wrap specimen-section" id="specimen" aria-labelledby="specimen-title">
-    <div class="section-intro"><div><div class="eyebrow"><span class="bracket" aria-hidden="true">[ + ]</span> Specimen explorer</div><h2 id="specimen-title">One frog. Five parts<span>.</span></h2></div>
-    <p>Switch from the finished image to its bill of materials. Select a part to open the source and see what it contributed.</p></div>
+    <div class="section-intro"><div><div class="eyebrow"><span class="bracket" aria-hidden="true">[ + ]</span> Case file 001</div><h2 id="specimen-title">One frog. Five parts<span>.</span></h2></div>
+    <p>Guess the parts from their clues, then open the archive to see the original assets and credits.</p></div>
 
-    <div class="explorer">
+    <div class="challenge" aria-labelledby="challenge-title">
+      <div class="challenge-top"><h3 id="challenge-title">Name all five parts</h3><p id="quiz-progress" role="status"></p></div>
+      <form id="quiz-form">
+        <fieldset id="quiz-question"><legend id="quiz-clue"></legend><label class="field">Your guess<select id="quiz-answer" required></select></label></fieldset>
+        <button class="primary" type="submit" id="quiz-submit">Check guess</button>
+        <button class="secondary" type="button" id="quiz-skip">Reveal answer</button>
+      </form>
+      <p id="quiz-result" class="feedback" role="status"></p>
+      <div class="challenge-actions">
+        <button class="secondary" type="button" id="quiz-source" hidden>Inspect this source</button>
+        <button class="primary" type="button" id="quiz-next" hidden>Next clue</button>
+        <button class="secondary" type="button" id="quiz-restart" hidden>Play again</button>
+        <a href="#archive">Browse all sources</a>
+      </div>
+    </div>
+    <div class="explorer" id="archive">
       <div class="case-head"><span class="case-name"><span class="cross" aria-hidden="true">⌖</span> Chrome Frog</span><span class="mono">MB–001 &nbsp; / &nbsp; DEMO SPECIMEN</span></div>
       <div class="explorer-body">
         <div class="viewport" id="viewport">
@@ -62,6 +77,20 @@
     </div>
   </section>
 
+  <section class="wrap remix-section" id="remix" aria-labelledby="remix-title">
+    <div class="section-intro"><div><h2 id="remix-title">Swap one part<span>.</span></h2></div><p>What would you change about Chrome Frog? Link an original source and credit its creator. Your proposal opens as a public GitHub issue draft for you to review and post.</p></div>
+    <form id="remix-form" class="challenge">
+      <div class="form-grid">
+        <label class="field">Part to replace<select name="original" required></select></label>
+        <label class="field">Replacement name<input name="replacement" required maxlength="120"></label>
+        <label class="field">Creator or handle<input name="creator" required maxlength="120"></label>
+        <label class="field">Original source URL<input name="source" type="url" required maxlength="500" placeholder="https://…"></label>
+      </div>
+      <label class="field">How does it change the frog? <textarea name="note" rows="3" maxlength="350"></textarea></label>
+      <button class="primary" type="submit">Prepare GitHub proposal</button>
+      <p class="feedback" id="remix-feedback" role="status"></p>
+    </form>
+  </section>
   <section class="method-section" id="method">
     <div class="wrap">
       <div class="section-intro"><div><div class="eyebrow"><span class="bracket" aria-hidden="true">[ + ]</span> Field method</div><h2>Build a trail<span>.</span></h2></div><p>A source sheet gives the next person enough detail to find the original and credit the work.</p></div>
@@ -77,7 +106,7 @@
     <button class="primary" data-workbench><span class="mini-grid" aria-hidden="true"></span>Open workbench</button>
   </section>
 </main>
-<footer><div class="wrap foot"><a class="brand" href="#top" aria-label="Membom home"><img class="brandmark" src="assets/mark.png" alt="" width="36" height="36">MEMBOM</a><span class="mono">Independent meme parts laboratory</span><a href="#top">Back to top</a></div></footer>
+<footer><div class="wrap foot"><a class="brand" href="#top" aria-label="Membom home"><img class="brandmark" src="assets/mark.png" alt="" width="36" height="36">MEMBOM</a><span class="mono">Independent meme archaeology project</span><a href="#top">Back to top</a></div></footer>
 
 <dialog id="source-dialog" aria-labelledby="source-title">
   <div class="dialog-head"><span class="eyebrow">Specimen source</span><button class="close" type="button" aria-label="Close source" data-close>×</button></div>

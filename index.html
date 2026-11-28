@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#121510">
+  <meta name="theme-color" content="#ebece2">
   <meta name="description" content="Can you name all five parts of Chrome Frog? Guess, reveal the original sources, and propose a remix.">
   <title>MEMBOM — Meme Archaeology</title>
   <link rel="icon" href="assets/mark.png">
@@ -15,36 +15,36 @@
 <header class="topbar">
   <div class="wrap topinner">
     <a class="brand" href="#top" aria-label="Membom home"><img class="brandmark" src="assets/mark.png" alt="" width="36" height="36">MEMBOM</a>
-    <nav aria-label="Main navigation"><a href="#specimen">Case file</a><a href="#remix">Propose a remix</a></nav>
+    <nav aria-label="Main navigation"><a href="#specimen">Challenge</a><a href="#archive">Archive</a><a href="#remix">Remix</a></nav>
     <button class="nav-cta" data-workbench><span class="mini-grid" aria-hidden="true"></span>Open workbench</button>
   </div>
 </header>
 <main id="top">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-art" role="img" aria-label="A polished chrome frog on an illuminated glass platform inside an industrial specimen scanner."></div>
-    <div class="hero-shade"></div>
-    <div class="wrap hero-inner">
-      <div class="hero-copy">
-        <div class="eyebrow hero-label"><span class="signal" aria-hidden="true"></span>Meme archaeology</div>
-        <h1 id="hero-title">Who built<br>this frog<span>?</span></h1>
-        <p>Every meme has parts. Every part has a story. Can you name all five parts of Chrome Frog?</p>
-        <a class="primary" href="#specimen"><span class="scan-icon" aria-hidden="true"></span>Take the challenge</a>
+  <section class="exhibit" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="exhibit-intro">
+        <div>
+          <p class="eyebrow">Meme Archaeology · Case MB–001</p>
+          <h1 id="hero-title">Who built<br>this frog?</h1>
+        </div>
+        <div class="exhibit-invitation">
+          <p>Every meme has parts. Every part has a story.</p>
+          <a class="primary" href="#specimen">Take the challenge</a>
+        </div>
       </div>
-      <div class="hero-plate"><span class="plate-cross" aria-hidden="true">+</span><span>FIG. 01<span class="plate-divider">/</span>CHROME FROG</span></div>
+      <figure class="exhibit-figure">
+        <img src="assets/scanner.webp" alt="Chrome Frog on an illuminated inspection platform">
+        <figcaption><strong>Chrome Frog</strong><span>Original render · MEMBOM studio</span></figcaption>
+      </figure>
     </div>
   </section>
-  <div class="readout">
-    <div class="wrap readout-inner">
-      <span><i class="pin" aria-hidden="true"></i>Specimen archive</span><span>MB–001 <em>/</em> Chrome Frog</span><span class="edition">Series A <em>/</em> Original study</span><span class="scale" aria-hidden="true"></span>
-    </div>
-  </div>
 
   <section class="wrap specimen-section" id="specimen" aria-labelledby="specimen-title">
-    <div class="section-intro"><div><div class="eyebrow"><span class="bracket" aria-hidden="true">[ + ]</span> Case file 001</div><h2 id="specimen-title">One frog. Five parts<span>.</span></h2></div>
-    <p>Guess the parts from their clues, then open the archive to see the original assets and credits.</p></div>
+    <div class="section-intro"><div><div class="eyebrow">The challenge</div><h2 id="specimen-title">One frog.<br>Five parts.</h2></div>
+    <p>Guess each part from its clue, then reveal the original source.</p></div>
 
     <div class="challenge" aria-labelledby="challenge-title">
-      <div class="challenge-top"><h3 id="challenge-title">Name all five parts</h3><p id="quiz-progress" role="status"></p></div>
+      <div class="challenge-top"><h3 id="challenge-title">Can you name them all?</h3><p id="quiz-progress" role="status"></p></div>
       <form id="quiz-form">
         <fieldset id="quiz-question"><legend id="quiz-clue"></legend><label class="field">Your guess<select id="quiz-answer" required></select></label></fieldset>
         <button class="primary" type="submit" id="quiz-submit">Check guess</button>
@@ -58,27 +58,33 @@
         <a href="#archive">Browse all sources</a>
       </div>
     </div>
-    <div class="explorer" id="archive">
-      <div class="case-head"><span class="case-name"><span class="cross" aria-hidden="true">⌖</span> Chrome Frog</span><span class="mono">MB–001 &nbsp; / &nbsp; DEMO SPECIMEN</span></div>
-      <div class="explorer-body">
-        <div class="viewport" id="viewport">
-          <div class="scope-meta"><span>Specimen viewer</span><span id="view-type">CAM / 01</span></div>
-          <div class="assembled-image" role="img" aria-label="Finished Chrome Frog specimen"></div>
-          <div class="layer-stack" aria-hidden="true"></div>
-          <div class="view-controls" role="group" aria-label="Specimen view"><button type="button" data-view="assembled" aria-pressed="true">Assembled</button><button type="button" data-view="exploded" aria-pressed="false">Exploded</button></div>
-        </div>
-        <div class="parts">
-          <div class="parts-heading"><span class="eyebrow">Bill of materials</span><span id="count" class="mono">05 PARTS</span></div>
-          <div class="filters" role="group" aria-label="Filter parts"><button aria-pressed="true" data-filter="All">All</button><button aria-pressed="false" data-filter="Origin">Origin</button><button aria-pressed="false" data-filter="Artwork">Artwork</button><button aria-pressed="false" data-filter="Remix">Remix</button></div>
-          <div id="records"></div>
-          <span class="source-note">An original studio example. All five sources are included.</span>
+  </section>
+
+  <section class="archive-chapter" id="archive" aria-labelledby="archive-title">
+    <div class="wrap">
+      <div class="section-intro"><div><p class="eyebrow">The archive</p><h2 id="archive-title">Open the case file.</h2></div><p>See how the original sketch, render, caption and remixes fit together. Select any part to open its asset and credit.</p></div>
+      <div class="explorer">
+        <div class="case-head"><span class="case-name"><span class="cross" aria-hidden="true">⌖</span> Chrome Frog</span><span class="mono">MB–001 &nbsp; / &nbsp; DEMO SPECIMEN</span></div>
+        <div class="explorer-body">
+          <div class="viewport" id="viewport">
+            <div class="scope-meta"><span>Specimen viewer</span><span id="view-type">CAM / 01</span></div>
+            <div class="assembled-image" role="img" aria-label="Finished Chrome Frog specimen"></div>
+            <div class="layer-stack" aria-hidden="true"></div>
+            <div class="view-controls" role="group" aria-label="Specimen view"><button type="button" data-view="assembled" aria-pressed="true">Assembled</button><button type="button" data-view="exploded" aria-pressed="false">Exploded</button></div>
+          </div>
+          <div class="parts">
+            <div class="parts-heading"><span class="eyebrow">Bill of materials</span><span id="count" class="mono">05 PARTS</span></div>
+            <div class="filters" role="group" aria-label="Filter parts"><button aria-pressed="true" data-filter="All">All</button><button aria-pressed="false" data-filter="Origin">Origin</button><button aria-pressed="false" data-filter="Artwork">Artwork</button><button aria-pressed="false" data-filter="Remix">Remix</button></div>
+            <div id="records"></div>
+            <span class="source-note">An original studio example. All five sources are included.</span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <section class="wrap remix-section" id="remix" aria-labelledby="remix-title">
-    <div class="section-intro"><div><h2 id="remix-title">Swap one part<span>.</span></h2></div><p>What would you change about Chrome Frog? Link an original source and credit its creator. Your proposal opens as a public GitHub issue draft for you to review and post.</p></div>
+    <div class="section-intro"><div><p class="eyebrow">The remix</p><h2 id="remix-title">Swap one part.</h2></div><p>What would you change about Chrome Frog? Link an original source and credit its creator. Your proposal opens as a public GitHub issue draft for you to review and post.</p></div>
     <form id="remix-form" class="challenge">
       <div class="form-grid">
         <label class="field">Part to replace<select name="original" required></select></label>
@@ -91,18 +97,8 @@
       <p class="feedback" id="remix-feedback" role="status"></p>
     </form>
   </section>
-  <section class="method-section" id="method">
-    <div class="wrap">
-      <div class="section-intro"><div><div class="eyebrow"><span class="bracket" aria-hidden="true">[ + ]</span> Field method</div><h2>Build a trail<span>.</span></h2></div><p>A source sheet gives the next person enough detail to find the original and credit the work.</p></div>
-      <div class="method-grid">
-        <article class="method-card"><div class="schematic origin-scheme" aria-hidden="true"><i class="paper back"></i><i class="paper front"><b></b><b></b><b></b></i><i class="target"></i></div><h3>Find the original.</h3><p>Start with the earliest post or drawing you can actually link to.</p></article>
-        <article class="method-card"><div class="schematic split-scheme" aria-hidden="true"><i></i><i></i><i></i></div><h3>Separate the layers.</h3><p>Give the artwork, caption and each remix their own entry.</p></article>
-        <article class="method-card"><div class="schematic index-scheme" aria-hidden="true"><div><i></i><b></b></div><div><i></i><b></b></div><div><i></i><b></b></div></div><h3>Keep the credits.</h3><p>Record who made each piece. Export a sheet anyone can read.</p></article>
-      </div>
-    </div>
-  </section>
   <section class="wrap build-section">
-    <div><div class="eyebrow"><span class="bracket" aria-hidden="true">[ + ]</span> Local workbench</div><h2>Got a specimen<span>?</span></h2><p>Bring a meme and its sources. Build your own parts list.</p></div>
+    <div><div class="eyebrow">Local workbench</div><h2>Got a specimen<span>?</span></h2><p>Bring a meme and its sources. Build your own parts list.</p></div>
     <button class="primary" data-workbench><span class="mini-grid" aria-hidden="true"></span>Open workbench</button>
   </section>
 </main>
